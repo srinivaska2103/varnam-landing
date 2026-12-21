@@ -15,6 +15,34 @@ import {
 export default function PricingSection() {
   const plans = [
     {
+      id: 'STARTER',
+      name: 'STARTER',
+      tagline: 'Entry-level plan with essential tools to organise your bridal studio.',
+      price: '₹299',
+      period: '/month',
+      badge: 'Entry-Level Plan',
+      isPopular: false,
+      ctaText: 'Get Started',
+      ctaHref: 'https://app.varnam.vexatech.in/register?plan=STARTER_MONTHLY',
+      featuresHeader: 'Essential studio tools:',
+      features: [
+        'Customer Management',
+        'Enquiry Management',
+        'Customer Details Tracking',
+        'Bridal Services & Packages Management',
+        'Consultation Management',
+        'Booking Management',
+        'Multi-Event Calendar',
+        'Quotation Management',
+        'Payment & Advance Tracking',
+        'Pending Balance Tracking',
+        'Expense Management',
+        'Basic Business Reports',
+        'Shareable Enquiry Form',
+      ],
+      excludedFeatures: [],
+    },
+    {
       id: 'BASIC',
       name: 'BASIC',
       tagline: 'Essential studio management tool for independent bridal artists.',
@@ -143,7 +171,7 @@ export default function PricingSection() {
         </motion.div>
 
         {/* Pricing Cards Grid with Framer Motion Stagger */}
-        <div className="mt-16 grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+        <div className="mt-16 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 xl:gap-6 items-stretch">
           {plans.map((plan, idx) => {
             const isGrowth = plan.isPopular;
             const isPremium = plan.id === 'PREMIUM';
@@ -154,19 +182,19 @@ export default function PricingSection() {
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.6, delay: idx * 0.15 }}
-                whileHover={{ y: -8 }}
+                transition={{ duration: 0.6, delay: idx * 0.12 }}
+                whileHover={{ y: -6 }}
                 className={`relative rounded-3xl bg-white transition-all duration-300 flex flex-col justify-between ${
                   isGrowth
                     ? 'border-2 border-[#FF6B00] shadow-[0_20px_50px_rgba(255,107,0,0.18)]'
                     : 'border border-[#F0E5DA] shadow-sm hover:shadow-xl hover:border-[#FF6B00]/40'
-                } p-8 sm:p-9`}
+                } p-6 sm:p-7`}
               >
                 {/* Popular Pill */}
                 {isGrowth && (
-                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#FF6B00] text-white text-xs font-bold uppercase tracking-wider shadow-md">
-                    <Sparkles className="w-3.5 h-3.5" />
-                    <span>Most Popular For Studios</span>
+                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FF6B00] text-white text-[11px] font-bold uppercase tracking-wider shadow-md whitespace-nowrap">
+                    <Sparkles className="w-3 h-3 shrink-0" />
+                    <span>Most Popular</span>
                   </div>
                 )}
 
@@ -202,12 +230,12 @@ export default function PricingSection() {
                   </div>
 
                   {/* Price Block */}
-                  <div className="mt-6 pb-6 border-b border-stone-100">
-                    <div className="flex items-baseline gap-1">
-                      <span className="text-4xl sm:text-5xl font-extrabold text-[#1F2937] tracking-tight">
+                  <div className="mt-5 pb-5 border-b border-stone-100">
+                    <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
+                      <span className="text-3xl sm:text-4xl font-extrabold text-[#1F2937] tracking-tight">
                         {plan.price}
                       </span>
-                      <span className="text-sm font-medium text-[#6B7280]">
+                      <span className="text-xs sm:text-sm font-medium text-[#6B7280] whitespace-nowrap">
                         {plan.period}
                       </span>
                     </div>
