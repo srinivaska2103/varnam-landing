@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   Check,
@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 
 export default function PricingSection() {
+  const [activePlan, setActivePlan] = useState('GROWTH');
   const plans = [
     {
       id: 'STARTER',
@@ -170,11 +171,38 @@ export default function PricingSection() {
           </p>
         </motion.div>
 
+        {/* Interactive Studio Stage Quick-Select */}
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-2">
+          {plans.map((p) => {
+            const isSelected = activePlan === p.id;
+            return (
+              <button
+                key={`tab-${p.id}`}
+                type="button"
+                suppressHydrationWarning
+                onClick={() => setActivePlan(p.id)}
+                className={`px-4 py-2 rounded-full text-xs font-bold transition-all duration-200 cursor-pointer flex items-center gap-1.5 ${
+                  isSelected
+                    ? 'bg-[#FF6B00] text-white shadow-md shadow-[#FF6B00]/25 scale-105'
+                    : 'bg-white text-[#6B7280] border border-[#F0E5DA] hover:border-[#FF6B00]/50 hover:text-[#1F2937]'
+                }`}
+              >
+                <span>{p.name}</span>
+                <span className={`text-[10px] ${isSelected ? 'text-white/90' : 'text-[#9CA3AF]'}`}>
+                  {p.price}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
         {/* Pricing Cards Grid with Framer Motion Stagger */}
         <div className="mt-16 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 xl:gap-6 items-stretch">
           {plans.map((plan, idx) => {
             const isGrowth = plan.isPopular;
             const isPremium = plan.id === 'PREMIUM';
+            const isStarter = plan.id === 'STARTER';
+            const isHighlighted = activePlan === plan.id;
 
             return (
               <motion.div
@@ -200,19 +228,19 @@ export default function PricingSection() {
 
                 <div>
                   {/* Top Header */}
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-start justify-between gap-2 min-h-[84px]">
                     <div>
-                      <h3 className="text-2xl font-serif font-bold text-[#1F2937]">
+                      <h3 className="text-xl font-serif font-bold text-[#1F2937] leading-tight">
                         {plan.name}
                       </h3>
-                      <p className="text-xs text-[#6B7280] mt-1 max-w-[220px]">
+                      <p className="text-xs text-[#6B7280] mt-1.5 leading-relaxed">
                         {plan.tagline}
                       </p>
                     </div>
 
                     <div
-                      className={`w-10 h-10 rounded-xl flex items-center justify-center ${
-                        isGrowth
+                      className={`w-10 h-10 rounded-xl shrink-0 flex items-center justify-center transition-colors ${
+                        isGrowth || isHighlighted
                           ? 'bg-[#FFF0E5] text-[#FF6B00]'
                           : isPremium
                           ? 'bg-purple-50 text-purple-700'
@@ -240,8 +268,14 @@ export default function PricingSection() {
                       </span>
                     </div>
 
+                    {isStarter && (
+                      <p className="text-[11px] text-emerald-700 font-semibold mt-1.5">
+                        Entry-Level Plan for Solo Artists
+                      </p>
+                    )}
+
                     {isPremium && (
-                      <p className="text-xs text-[#FF6B00] font-semibold mt-1">
+                      <p className="text-[11px] text-[#FF6B00] font-semibold mt-1.5">
                         Includes 1 Year Free Domain & Server Hosting
                       </p>
                     )}

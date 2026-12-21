@@ -54,6 +54,28 @@ const loadRazorpayScript = () => {
 
 // Feature matrix mapping based on specification
 const PLAN_SPECS = {
+  STARTER_MONTHLY: {
+    tier: 'STARTER',
+    badge: 'Starter',
+    tagline: 'Essential tools to organise your bridal studio.',
+    popular: false,
+    color: 'stone',
+    featuresList: [
+      'Customer Management',
+      'Enquiry Management',
+      'Customer Details Tracking',
+      'Bridal Services & Packages Management',
+      'Consultation Management',
+      'Booking Management',
+      'Multi-Event Calendar',
+      'Quotation Management',
+      'Payment & Advance Tracking',
+      'Pending Balance Tracking',
+      'Expense Management',
+      'Basic Business Reports',
+      'Shareable Enquiry Form',
+    ],
+  },
   BASIC_MONTHLY: {
     tier: 'BASIC',
     badge: 'Basic',

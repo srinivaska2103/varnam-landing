@@ -5,16 +5,16 @@
 
 export const PLAN_TIERS = {
   NONE: 'NONE',
+  STARTER: 'STARTER',
   BASIC: 'BASIC',
-  STARTER: 'BASIC', // Alias for backward compatibility
   GROWTH: 'GROWTH',
   PREMIUM: 'PREMIUM',
 };
 
 export const PLAN_RANKS = {
   NONE: 0,
+  STARTER: 1,
   BASIC: 1,
-  STARTER: 1, // Alias for backward compatibility
   GROWTH: 2,
   PREMIUM: 3,
 };
@@ -164,9 +164,9 @@ export function getRequiredPlanName(requiredTier) {
     case PLAN_TIERS.GROWTH:
       return 'Growth (₹999/mo)';
     case PLAN_TIERS.BASIC:
-    case 'BASIC':
-    case 'STARTER':
       return 'Basic (₹599/mo)';
+    case PLAN_TIERS.STARTER:
+      return 'Starter (₹299/mo)';
     default:
       return 'Active Plan';
   }
