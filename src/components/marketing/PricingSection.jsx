@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   Check,
@@ -13,21 +13,55 @@ import {
 } from 'lucide-react';
 
 export default function PricingSection() {
+  const [activePlan, setActivePlan] = useState('GROWTH');
   const plans = [
     {
       id: 'STARTER',
       name: 'STARTER',
+      tagline: 'Essential tools to organise your bridal studio.',
+      price: '₹299',
+      period: '/month',
+      badge: 'Entry-Level Plan',
+      isPopular: false,
+      ctaText: 'Get Started',
+      ctaHref: 'https://app.varnam.vexatech.in/register?plan=STARTER_MONTHLY',
+      featuresHeader: 'Entry-level studio essentials:',
+      features: [
+        'Customer Management',
+        'Enquiry Management',
+        'Customer Details Tracking',
+        'Bridal Services & Packages Management',
+        'Consultation Management',
+        'Booking Management',
+        'Multi-Event Calendar',
+        'Quotation Management',
+        'Payment & Advance Tracking',
+        'Pending Balance Tracking',
+        'Expense Management',
+        'Basic Business Reports',
+        'Shareable Enquiry Form',
+      ],
+      excludedFeatures: [
+        'Branded Public Studio Website',
+        'Custom Domain & Dedicated Hosting',
+        'Own WhatsApp Business Number Integration',
+      ],
+    },
+    {
+      id: 'BASIC',
+      name: 'BASIC',
       tagline: 'Essential studio management tool for independent bridal artists.',
       price: '₹599',
       period: '/month',
-      badge: 'Starter',
+      badge: 'Basic',
       isPopular: false,
       ctaText: 'Get Started',
       ctaHref: 'https://app.varnam.vexatech.in/register?plan=BASIC_MONTHLY',
       featuresHeader: 'Includes core studio features:',
       features: [
         'Customer Management (CRM)',
-        'Enquiry Management (Internal & direct call capture)',
+        'Enquiry Management & Lead Capture',
+        'Public Shareable Enquiry Form (Instagram Bio & WhatsApp)',
         'Bookings & Multi-Event Calendar',
         'Consultations & Bridal Trials',
         'Services & Packages Catalog',
@@ -38,9 +72,10 @@ export default function PricingSection() {
         'Studio & Email Notifications',
       ],
       excludedFeatures: [
-        'Website Enquiry (Online public website form)',
-        'Shareable Enquiry Form Link for social bio',
-        'Branded custom domain website',
+        'Branded Public Studio Website',
+        'Public Services & Packages Showcase',
+        'Own WhatsApp Business Number Integration',
+        'Custom Domain & Dedicated Hosting',
       ],
     },
     {
@@ -53,23 +88,26 @@ export default function PricingSection() {
       isPopular: true,
       ctaText: 'Get Started',
       ctaHref: 'https://app.varnam.vexatech.in/register?plan=GROWTH_MONTHLY',
-      featuresHeader: 'All Starter features, plus online acquisition:',
+      featuresHeader: 'All Basic features, plus online acquisition:',
       features: [
-        'All Starter features included',
-        'Website Enquiry Functionality',
-        'Publicly Shareable Enquiry Form Link (Instagram Bio & WhatsApp)',
-        'Public Service & Package Online Enquiries',
-        'Client Intake Automation & Instant Alerts',
+        'All Basic plan features included',
+        'Branded Public Studio Website',
+        'Public Website Enquiry Integration',
+        'Public Services Catalogue',
+        'Public Packages Catalogue',
+        'Online Customer Enquiry Submissions',
+        'Website-Based Lead Generation',
         'Priority Technical Support',
       ],
       excludedFeatures: [
-        'Branded Custom Domain (e.g. yourstudio.com)',
-        'Dedicated Self-Server Hosting',
+        'Custom Domain Configuration',
+        'Dedicated Server Hosting',
+        'Own WhatsApp Business Number Integration',
       ],
     },
     {
       id: 'PREMIUM',
-      name: 'PREMIUM',
+      name: 'CUSTOM / PREMIUM',
       tagline: 'Full luxury suite with a custom-hosted branded website on your own domain.',
       price: '₹29,999',
       period: 'one-time setup & license',
@@ -77,16 +115,17 @@ export default function PricingSection() {
       isPopular: false,
       ctaText: 'Contact Sales',
       ctaHref: '#contact',
-      featuresHeader: 'All Growth features, plus custom web infrastructure:',
+      featuresHeader: 'All Growth features, plus custom infrastructure & WhatsApp:',
       features: [
-        'All Growth features included',
-        'Branded Business Website designed for your studio',
-        'Custom Domain Name setup & configuration',
-        'Self Server Hosting / Dedicated hosting server',
+        'All Growth plan features included',
+        'Custom Domain Configuration',
+        'Dedicated Server Hosting',
         '1 Year Free Domain Registration included',
         '1 Year Free Server Hosting included',
-        'VIP Concierge Setup & Migration Assistance',
-        'Dedicated VIP Priority Support',
+        'VIP Setup & Migration Assistance',
+        'Dedicated Priority Support',
+        'Own WhatsApp Business Number Integration (Meta Cloud API)',
+        'WhatsApp Campaign Management Using Connected Number',
       ],
       excludedFeatures: [],
     },
@@ -136,11 +175,38 @@ export default function PricingSection() {
           </p>
         </motion.div>
 
+        {/* Interactive Studio Stage Quick-Select */}
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-2">
+          {plans.map((p) => {
+            const isSelected = activePlan === p.id;
+            return (
+              <button
+                key={`tab-${p.id}`}
+                type="button"
+                suppressHydrationWarning
+                onClick={() => setActivePlan(p.id)}
+                className={`px-4 py-2 rounded-full text-xs font-bold transition-all duration-200 cursor-pointer flex items-center gap-1.5 ${
+                  isSelected
+                    ? 'bg-[#FF6B00] text-white shadow-md shadow-[#FF6B00]/25 scale-105'
+                    : 'bg-white text-[#6B7280] border border-[#F0E5DA] hover:border-[#FF6B00]/50 hover:text-[#1F2937]'
+                }`}
+              >
+                <span>{p.name}</span>
+                <span className={`text-[10px] ${isSelected ? 'text-white/90' : 'text-[#9CA3AF]'}`}>
+                  {p.price}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
         {/* Pricing Cards Grid with Framer Motion Stagger */}
-        <div className="mt-16 grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
           {plans.map((plan, idx) => {
             const isGrowth = plan.isPopular;
             const isPremium = plan.id === 'PREMIUM';
+            const isStarter = plan.id === 'STARTER';
+            const isHighlighted = activePlan === plan.id;
 
             return (
               <motion.div
@@ -148,37 +214,39 @@ export default function PricingSection() {
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.6, delay: idx * 0.15 }}
+                transition={{ duration: 0.6, delay: idx * 0.12 }}
                 whileHover={{ y: -8 }}
-                className={`relative rounded-3xl bg-white transition-all duration-300 flex flex-col justify-between ${
-                  isGrowth
-                    ? 'border-2 border-[#FF6B00] shadow-[0_20px_50px_rgba(255,107,0,0.18)]'
+                onMouseEnter={() => setActivePlan(plan.id)}
+                onClick={() => setActivePlan(plan.id)}
+                className={`relative rounded-3xl bg-white transition-all duration-300 flex flex-col justify-between cursor-pointer ${
+                  isHighlighted
+                    ? 'border-2 border-[#FF6B00] shadow-[0_20px_50px_rgba(255,107,0,0.18)] ring-4 ring-[#FF6B00]/5'
                     : 'border border-[#F0E5DA] shadow-sm hover:shadow-xl hover:border-[#FF6B00]/40'
-                } p-8 sm:p-9`}
+                } p-6 sm:p-7 pt-8`}
               >
                 {/* Popular Pill */}
                 {isGrowth && (
-                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#FF6B00] text-white text-xs font-bold uppercase tracking-wider shadow-md">
-                    <Sparkles className="w-3.5 h-3.5" />
+                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FF6B00] text-white text-[10px] font-bold uppercase tracking-wider shadow-md z-10">
+                    <Sparkles className="w-3 h-3" />
                     <span>Most Popular For Studios</span>
                   </div>
                 )}
 
                 <div>
                   {/* Top Header */}
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-start justify-between gap-2 min-h-[84px]">
                     <div>
-                      <h3 className="text-2xl font-serif font-bold text-[#1F2937]">
+                      <h3 className="text-xl font-serif font-bold text-[#1F2937] leading-tight">
                         {plan.name}
                       </h3>
-                      <p className="text-xs text-[#6B7280] mt-1 max-w-[220px]">
+                      <p className="text-xs text-[#6B7280] mt-1.5 leading-relaxed">
                         {plan.tagline}
                       </p>
                     </div>
 
                     <div
-                      className={`w-10 h-10 rounded-xl flex items-center justify-center ${
-                        isGrowth
+                      className={`w-10 h-10 rounded-xl shrink-0 flex items-center justify-center transition-colors ${
+                        isGrowth || isHighlighted
                           ? 'bg-[#FFF0E5] text-[#FF6B00]'
                           : isPremium
                           ? 'bg-purple-50 text-purple-700'
@@ -196,18 +264,24 @@ export default function PricingSection() {
                   </div>
 
                   {/* Price Block */}
-                  <div className="mt-6 pb-6 border-b border-stone-100">
-                    <div className="flex items-baseline gap-1">
-                      <span className="text-4xl sm:text-5xl font-extrabold text-[#1F2937] tracking-tight">
+                  <div className="mt-5 pb-5 border-b border-stone-100 min-h-[92px] flex flex-col justify-center">
+                    <div className="flex items-baseline gap-1 flex-wrap">
+                      <span className="text-3xl sm:text-4xl font-extrabold text-[#1F2937] tracking-tight">
                         {plan.price}
                       </span>
-                      <span className="text-sm font-medium text-[#6B7280]">
+                      <span className="text-xs font-medium text-[#6B7280]">
                         {plan.period}
                       </span>
                     </div>
 
+                    {isStarter && (
+                      <p className="text-[11px] text-emerald-700 font-semibold mt-1.5">
+                        Entry-Level Plan for Solo Artists
+                      </p>
+                    )}
+
                     {isPremium && (
-                      <p className="text-xs text-[#FF6B00] font-semibold mt-1">
+                      <p className="text-[11px] text-[#FF6B00] font-semibold mt-1.5">
                         Includes 1 Year Free Domain & Server Hosting
                       </p>
                     )}
